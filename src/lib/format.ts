@@ -72,3 +72,10 @@ export function formatLitres(litres: number): string {
 export function formatDays(days: number): string {
   return `${days} ${days === 1 ? "day" : "days"}`;
 }
+
+const weekdayFormatter = new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: TIME_ZONE });
+
+/** "2026-12-13" -> "Sunday, 13 Dec". */
+export function formatWeekdayDay(ymd: string): string {
+  return `${weekdayFormatter.format(new Date(ymd))}, ${formatDay(ymd)}`;
+}

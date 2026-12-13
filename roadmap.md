@@ -4,3 +4,4 @@
 - [x] Rupee and date formatting helpers (Asia/Kolkata)
 - [x] Shared Supabase client linked to gokula-dairy, households read confirmed
 - [x] /household: bill so far, deliveries list, pause and resume
+- [x] /staff: today's round with Delivered/Missed, undo, progress, tabs, search, error toasts

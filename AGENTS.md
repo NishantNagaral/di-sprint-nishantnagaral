@@ -53,3 +53,5 @@ Common findings:
 - Never add migrations or change the database schema: the tables and views are owned by the user's existing Supabase project.
 - Keep pause, resume and delivery-list rules as pure functions in `src/lib/pauses.ts` with tests in `src/test/pauses.test.ts`: screens only call them, so the rules stay testable.
 - Read "today" through `useToday()` and pass it down as a "YYYY-MM-DD" string: one timezone-correct date, and no clock reads during render.
+- Keep the staff round rules (paused today, tabs, progress, search) as pure functions in `src/lib/staff-round.ts` with tests in `src/test/staff-round.test.ts`: same reason as the pause rules.
+- Show database write errors with `toast.error` from `sonner` (the `Toaster` is mounted once in `src/routes/__root.tsx`): one consistent place for failures.
