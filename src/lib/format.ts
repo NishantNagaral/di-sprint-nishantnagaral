@@ -21,3 +21,54 @@ export function formatDay(value: string | Date): string {
 export function billFor(litres: number): number {
   return litres * PRICE_PER_LITRE;
 }
+
+/** Dates below are plain "YYYY-MM-DD" strings, which compare correctly as text. */
+const isoDayFormatter = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: TIME_ZONE,
+});
+const DAY_MS = 86_400_000;
+
+function toUtcMs(ymd: string): number {
+  return Date.parse(`${ymd}T00:00:00Z`);
+}
+
+/** Today's date in Asia/Kolkata as "YYYY-MM-DD". */
+export function todayInIndia(now: Date = new Date()): string {
+  return isoDayFormatter.format(now);
+}
+
+export function addDays(ymd: string, days: number): string {
+  return new Date(toUtcMs(ymd) + days * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** Number of days from start to end, counting both. */
+export function daysInclusive(start: string, end: string): number {
+  return Math.round((toUtcMs(end) - toUtcMs(start)) / DAY_MS) + 1;
+}
+
+export function monthStart(ymd: string): string {
+  return `${ymd.slice(0, 7)}-01`;
+}
+
+export function nextMonthStart(ymd: string): string {
+  return monthStart(addDays(monthStart(ymd), 31));
+}
+
+/** "5-9 Dec", "28 Dec-3 Jan", or "5 Dec" for a single day. */
+export function formatDayRange(start: string, end: string): string {
+  if (start === end) return formatDay(start);
+  if (start.slice(0, 7) === end.slice(0, 7))
+    return `${Number(start.slice(8, 10))}-${formatDay(end)}`;
+  return `${formatDay(start)}-${formatDay(end)}`;
+}
+
+export function formatLitres(litres: number): string {
+  return `${litres} ${litres === 1 ? "litre" : "litres"}`;
+}
+
+export function formatDays(days: number): string {
+  return `${days} ${days === 1 ? "day" : "days"}`;
+}

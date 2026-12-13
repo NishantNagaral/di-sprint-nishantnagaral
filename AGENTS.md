@@ -51,3 +51,5 @@ Common findings:
 - Format money, dates and bill amounts only through `src/lib/format.ts`: one place keeps currency, date style and timezone consistent.
 - Use only the generated `@/integrations/supabase/client` as the Supabase client; never hand-write another: one shared client, and the generated one tracks the linked project.
 - Never add migrations or change the database schema: the tables and views are owned by the user's existing Supabase project.
+- Keep pause, resume and delivery-list rules as pure functions in `src/lib/pauses.ts` with tests in `src/test/pauses.test.ts`: screens only call them, so the rules stay testable.
+- Read "today" through `useToday()` and pass it down as a "YYYY-MM-DD" string: one timezone-correct date, and no clock reads during render.
