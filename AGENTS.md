@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Project rules
+
+- Format money, dates and bill amounts only through `src/lib/format.ts`: one place keeps currency, date style and timezone consistent.
+- Use only the generated `@/integrations/supabase/client` as the Supabase client; never hand-write another: one shared client, and the generated one tracks the linked project.
+- Never add migrations or change the database schema: the tables and views are owned by the user's existing Supabase project.
