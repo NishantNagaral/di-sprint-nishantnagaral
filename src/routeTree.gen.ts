@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as HouseholdRouteImport } from './routes/household'
 import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as StaffRouteImport } from './routes/staff'
+import { Route as OwnerHouseholdIdRouteImport } from './routes/owner_.$householdId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const StaffRoute = StaffRouteImport.update({
   path: '/staff',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OwnerHouseholdIdRoute = OwnerHouseholdIdRouteImport.update({
+  id: '/owner_/$householdId',
+  path: '/owner/$householdId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/household': typeof HouseholdRoute
   '/owner': typeof OwnerRoute
   '/staff': typeof StaffRoute
+  '/owner/$householdId': typeof OwnerHouseholdIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/household': typeof HouseholdRoute
   '/owner': typeof OwnerRoute
   '/staff': typeof StaffRoute
+  '/owner/$householdId': typeof OwnerHouseholdIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,20 @@ export interface FileRoutesById {
   '/household': typeof HouseholdRoute
   '/owner': typeof OwnerRoute
   '/staff': typeof StaffRoute
+  '/owner_/$householdId': typeof OwnerHouseholdIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/household' | '/owner' | '/staff'
+  fullPaths: '/' | '/household' | '/owner' | '/staff' | '/owner/$householdId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/household' | '/owner' | '/staff'
-  id: '__root__' | '/' | '/household' | '/owner' | '/staff'
+  to: '/' | '/household' | '/owner' | '/staff' | '/owner/$householdId'
+  id:
+    | '__root__'
+    | '/'
+    | '/household'
+    | '/owner'
+    | '/staff'
+    | '/owner_/$householdId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +82,7 @@ export interface RootRouteChildren {
   HouseholdRoute: typeof HouseholdRoute
   OwnerRoute: typeof OwnerRoute
   StaffRoute: typeof StaffRoute
+  OwnerHouseholdIdRoute: typeof OwnerHouseholdIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +115,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owner_/$householdId': {
+      id: '/owner_/$householdId'
+      path: '/owner/$householdId'
+      fullPath: '/owner/$householdId'
+      preLoaderRoute: typeof OwnerHouseholdIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   HouseholdRoute: HouseholdRoute,
   OwnerRoute: OwnerRoute,
   StaffRoute: StaffRoute,
+  OwnerHouseholdIdRoute: OwnerHouseholdIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -2,14 +2,24 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
-export function PageShell({ title, children }: { title: string; children?: ReactNode }) {
+import { cn } from "@/lib/utils";
+
+interface PageShellProps {
+  title: string;
+  children?: ReactNode;
+  /** Where the back arrow goes. */
+  back?: "home" | "owner";
+  wide?: boolean;
+}
+
+export function PageShell({ title, children, back = "home", wide = false }: PageShellProps) {
   return (
-    <div className="mx-auto min-h-screen w-full max-w-md px-5 pb-10">
+    <div className={cn("mx-auto min-h-screen w-full px-5 pb-10", wide ? "max-w-3xl" : "max-w-md")}>
       <header className="flex items-center gap-3 py-5">
         <Link
-          to="/"
-          aria-label="Back to home"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors active:bg-accent"
+          to={back === "owner" ? "/owner" : "/"}
+          aria-label={back === "owner" ? "Back to owner" : "Back to home"}
+          className="print:hidden flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors active:bg-accent"
         >
           <ArrowLeft className="size-6" />
         </Link>
@@ -17,13 +27,5 @@ export function PageShell({ title, children }: { title: string; children?: React
       </header>
       <main>{children}</main>
     </div>
-  );
-}
-
-export function ComingSoon({ text }: { text: string }) {
-  return (
-    <p className="rounded-2xl border border-dashed border-border bg-card p-6 text-base text-muted-foreground">
-      {text}
-    </p>
   );
 }

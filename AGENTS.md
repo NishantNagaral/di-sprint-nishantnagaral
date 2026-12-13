@@ -55,3 +55,6 @@ Common findings:
 - Read "today" through `useToday()` and pass it down as a "YYYY-MM-DD" string: one timezone-correct date, and no clock reads during render.
 - Keep the staff round rules (paused today, tabs, progress, search) as pure functions in `src/lib/staff-round.ts` with tests in `src/test/staff-round.test.ts`: same reason as the pause rules.
 - Show database write errors with `toast.error` from `sonner` (the `Toaster` is mounted once in `src/routes/__root.tsx`): one consistent place for failures.
+- Keep owner-page rules (default month, totals, CSV, statement rows) as pure functions in `src/lib/owner.ts` with tests in `src/test/owner.test.ts`: same reason as the pause rules.
+- Deliver app-generated files through `deliverFile` in `src/lib/download.ts`: one path that also works on phones.
+- Printable pages use `window.print()` with `print:hidden` on controls and the print rules in `src/styles.css`: the bill prints exactly as shown.

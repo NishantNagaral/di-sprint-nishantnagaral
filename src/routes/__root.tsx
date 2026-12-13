@@ -83,10 +83,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Gokula Fresh Dairy" },
-      { name: "description", content: "Fresh milk delivered every morning in Vijayanagar, Mysuru." },
+      {
+        name: "description",
+        content: "Fresh milk delivered every morning in Vijayanagar, Mysuru.",
+      },
       { name: "author", content: "Gokula Fresh Dairy" },
       { property: "og:title", content: "Gokula Fresh Dairy" },
-      { property: "og:description", content: "Fresh milk delivered every morning in Vijayanagar, Mysuru." },
+      {
+        property: "og:description",
+        content: "Fresh milk delivered every morning in Vijayanagar, Mysuru.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -79,3 +79,24 @@ const weekdayFormatter = new Intl.DateTimeFormat("en-GB", { weekday: "long", tim
 export function formatWeekdayDay(ymd: string): string {
   return `${weekdayFormatter.format(new Date(ymd))}, ${formatDay(ymd)}`;
 }
+
+const monthFormatter = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+  timeZone: TIME_ZONE,
+});
+const longMonthFormatter = new Intl.DateTimeFormat("en-GB", {
+  month: "long",
+  year: "numeric",
+  timeZone: TIME_ZONE,
+});
+
+/** "2026-12" -> "Dec 2026". */
+export function formatMonth(yearMonth: string): string {
+  return monthFormatter.format(new Date(`${yearMonth}-01`));
+}
+
+/** "2026-12" -> "December 2026". */
+export function formatLongMonth(yearMonth: string): string {
+  return longMonthFormatter.format(new Date(`${yearMonth}-01`));
+}
