@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HouseholdRouteImport } from './routes/household'
 import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StaffRouteImport } from './routes/staff'
 import { Route as OwnerHouseholdIdRouteImport } from './routes/owner_.$householdId'
 
@@ -30,6 +32,16 @@ const OwnerRoute = OwnerRouteImport.update({
   path: '/owner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaffRoute = StaffRouteImport.update({
   id: '/staff',
   path: '/staff',
@@ -45,6 +57,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/household': typeof HouseholdRoute
   '/owner': typeof OwnerRoute
+  '/signin': typeof SigninRoute
+  '/signup': typeof SignupRoute
   '/staff': typeof StaffRoute
   '/owner/$householdId': typeof OwnerHouseholdIdRoute
 }
@@ -52,6 +66,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/household': typeof HouseholdRoute
   '/owner': typeof OwnerRoute
+  '/signin': typeof SigninRoute
+  '/signup': typeof SignupRoute
   '/staff': typeof StaffRoute
   '/owner/$householdId': typeof OwnerHouseholdIdRoute
 }
@@ -60,19 +76,37 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/household': typeof HouseholdRoute
   '/owner': typeof OwnerRoute
+  '/signin': typeof SigninRoute
+  '/signup': typeof SignupRoute
   '/staff': typeof StaffRoute
   '/owner_/$householdId': typeof OwnerHouseholdIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/household' | '/owner' | '/staff' | '/owner/$householdId'
+  fullPaths:
+    | '/'
+    | '/household'
+    | '/owner'
+    | '/signin'
+    | '/signup'
+    | '/staff'
+    | '/owner/$householdId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/household' | '/owner' | '/staff' | '/owner/$householdId'
+  to:
+    | '/'
+    | '/household'
+    | '/owner'
+    | '/signin'
+    | '/signup'
+    | '/staff'
+    | '/owner/$householdId'
   id:
     | '__root__'
     | '/'
     | '/household'
     | '/owner'
+    | '/signin'
+    | '/signup'
     | '/staff'
     | '/owner_/$householdId'
   fileRoutesById: FileRoutesById
@@ -81,6 +115,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HouseholdRoute: typeof HouseholdRoute
   OwnerRoute: typeof OwnerRoute
+  SigninRoute: typeof SigninRoute
+  SignupRoute: typeof SignupRoute
   StaffRoute: typeof StaffRoute
   OwnerHouseholdIdRoute: typeof OwnerHouseholdIdRoute
 }
@@ -108,6 +144,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staff': {
       id: '/staff'
       path: '/staff'
@@ -129,6 +179,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HouseholdRoute: HouseholdRoute,
   OwnerRoute: OwnerRoute,
+  SigninRoute: SigninRoute,
+  SignupRoute: SignupRoute,
   StaffRoute: StaffRoute,
   OwnerHouseholdIdRoute: OwnerHouseholdIdRoute,
 }

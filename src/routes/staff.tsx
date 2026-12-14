@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { RequireRole } from "@/components/auth/RequireRole";
 import { PageShell } from "@/components/PageShell";
 import { StopCard } from "@/components/staff/StopCard";
 import { Input } from "@/components/ui/input";
@@ -44,7 +45,11 @@ const tabs: { value: RoundTab; label: string; empty: string }[] = [
 
 function StaffPage() {
   const today = useToday();
-  return <PageShell title="Delivery Staff">{today ? <Round today={today} /> : null}</PageShell>;
+  return (
+    <RequireRole allow="staff">
+      <PageShell title="Delivery Staff">{today ? <Round today={today} /> : null}</PageShell>
+    </RequireRole>
+  );
 }
 
 function Round({ today }: { today: string }) {

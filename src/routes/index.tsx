@@ -2,7 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronRight, Home, Milk, Store, Truck } from "lucide-react";
 
+import { SignOutButton } from "@/components/auth/SignOutButton";
+import { Button } from "@/components/ui/button";
+import { homePathFor } from "@/lib/auth";
 import { PRICE_PER_LITRE, formatRupees } from "@/lib/format";
+import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,6 +68,40 @@ function Index() {
           </Link>
         ))}
       </nav>
+
+      <AccountStrip />
     </div>
+  );
+}
+
+function AccountStrip() {
+  const { ready, session } = useSession();
+  if (!ready) return null;
+
+  if (session) {
+    return (
+      <section className="mt-6 flex flex-col gap-3">
+        <p className="text-base text-muted-foreground">
+          Signed in as <span className="font-semibold text-foreground">{session.email}</span>
+        </p>
+        <div className="flex gap-3">
+          <Button asChild className="h-12 flex-1 rounded-2xl text-base">
+            <Link to={homePathFor(session.role)}>Open my page</Link>
+          </Button>
+          <SignOutButton className="h-12 rounded-2xl px-4 text-base" />
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="mt-6 flex gap-3">
+      <Button asChild className="h-12 flex-1 rounded-2xl text-base">
+        <Link to="/signin">Sign in</Link>
+      </Button>
+      <Button asChild variant="secondary" className="h-12 flex-1 rounded-2xl text-base">
+        <Link to="/signup">Create account</Link>
+      </Button>
+    </section>
   );
 }

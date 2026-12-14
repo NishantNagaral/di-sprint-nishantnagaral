@@ -7,8 +7,9 @@
 Gokula Fresh Dairy (Vijayanagar, Mysuru) delivers milk to 180 households at Rs 56 per litre. Delivery is tracked in a paper notebook. Pause requests arrive by call or WhatsApp and get missed. At month end the owner spends 2 full days on bills, and about 12 households a month dispute them, mostly for paused days that were still charged.
 
 ## 2. What I built
-A web app (Lovable + Supabase) with three screens:
-- **Household** (`/household`): pause and resume deliveries, see the running bill and paused days that are not charged.
+A web app (Lovable + Supabase) with email and password sign-in and three screens. Each screen opens only for the right kind of account:
+- **Sign in / Create account** (`/signin`, `/signup`): a household creates its own account by choosing its name, an email and a password. Delivery staff and the owner have accounts set up by the dairy. Passwords are stored hashed (bcrypt) in a `users` table that the app cannot read directly.
+- **Household** (`/household`): shows only the signed-in household. Pause and resume deliveries, see the running bill and paused days that are not charged.
 - **Delivery staff** (`/staff`): phone-friendly list; tap Delivered or Missed. Paused households are locked.
 - **Owner** (`/owner`): monthly bill for every household, totals, CSV download, printable day-by-day statement.
 
@@ -49,15 +50,26 @@ Correct month total = 16,492 - 280 - 336 = **Rs 15,876**. The old notebook metho
 The seed data has deliveries ticked for 1-11 Dec, so the Owner page shows Rs 5,572 billed so far (Khan Rs 336 for 6 delivered days), which matches the same method: 11 days x 9.5 L x Rs 56 = Rs 5,852, minus Khan's 5 paused days (Rs 280) = Rs 5,572.
 
 ## 4. How to use
-1. Open the live link. Pick **Household**, choose "Khan" and see the paused 5-9 Dec days not charged. Try pausing a new range.
-2. Open **Delivery Staff** on a phone, tap Delivered for a few households, then Undo. A household that is paused today shows a grey Paused badge and is locked.
-3. Open **Owner** to see every household's bill, download the CSV, open a statement.
+Demo accounts (password for all three: `Gokula@2026`):
+
+| Role | Email |
+|---|---|
+| Household (Khan) | khan@gokula-demo.com |
+| Delivery staff | staff@gokula-demo.com |
+| Owner | owner@gokula-demo.com |
+
+1. Open the live link and tap **Sign in**. Use the Khan account and see the paused 5-9 Dec days not charged. Try pausing a new range.
+2. Sign out, then sign in as staff on a phone, tap Delivered for a few households, then Undo. A household that is paused today shows a grey Paused badge and is locked.
+3. Sign out, then sign in as the owner to see every household's bill, download the CSV, open a statement.
+4. To try **Create account**, pick any other household (for example Rao), enter your own email and a password of at least 6 characters.
+
+A household account cannot open the staff or owner pages; it is sent back to the sign-in page.
 
 ## 5. Tech and AI tools used
 Lovable (app generation), Supabase (Postgres database, view for bills, trigger for paused days), Claude (planning, SQL, prompts, README draft). All free tiers. Code was reviewed and tested by me.
 
 ## 6. Limits (next steps)
-Demo has no login (a dropdown stands in), 8 sample households instead of 180, and no WhatsApp sending. Next: phone-number login, WhatsApp bill link, UPI payment status.
+The sign-in is demo-level, not production security: passwords are hashed and the `users` table is closed to the app, but the dairy tables (households, pauses, deliveries) are still open to anyone holding the app's public key, and the page guard runs in the browser. There are 8 sample households instead of 180, no password reset and no WhatsApp sending. Next: Supabase Auth with row-level security per household, password reset, WhatsApp bill link, UPI payment status.
 
 ## Files
-`README.md`, `pitch.pdf`, `01_supabase_schema_and_seed.sql`, `/src` (app code)
+`README.md`, `pitch.pdf`, `01_supabase_schema_and_seed.sql` (tables, bill view, sample data), `02_users_login.sql` (accounts and sign-in functions), `/src` (app code and tests)

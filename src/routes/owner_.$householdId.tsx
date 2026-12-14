@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Printer } from "lucide-react";
 import { z } from "zod";
 
+import { RequireRole } from "@/components/auth/RequireRole";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { useToday } from "@/hooks/use-today";
@@ -30,6 +31,14 @@ export const Route = createFileRoute("/owner_/$householdId")({
 });
 
 function StatementPage() {
+  return (
+    <RequireRole allow="owner">
+      <Statement />
+    </RequireRole>
+  );
+}
+
+function Statement() {
   const { householdId } = Route.useParams();
   const month = resolveMonth(Route.useSearch().m);
   const today = useToday();

@@ -58,3 +58,4 @@ Common findings:
 - Keep owner-page rules (default month, totals, CSV, statement rows) as pure functions in `src/lib/owner.ts` with tests in `src/test/owner.test.ts`: same reason as the pause rules.
 - Deliver app-generated files through `deliverFile` in `src/lib/download.ts`: one path that also works on phones.
 - Printable pages use `window.print()` with `print:hidden` on controls and the print rules in `src/styles.css`: the bill prints exactly as shown.
+- Sign-in lives in `src/lib/auth.ts` (pure rules, tests in `src/test/auth.test.ts`), `src/lib/session.ts` (browser session) and `src/lib/auth-data.ts` (calls the `app_login`, `app_signup` and `app_unclaimed_households` functions from `02_users_login.sql`): the `users` table is closed to the app, so never read it directly, and never store or log a plain password. Wrap every protected page in `RequireRole`.

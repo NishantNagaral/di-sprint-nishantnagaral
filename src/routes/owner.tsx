@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ChevronRight, Download } from "lucide-react";
 import { z } from "zod";
 
+import { RequireRole } from "@/components/auth/RequireRole";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +37,14 @@ export const Route = createFileRoute("/owner")({
 });
 
 function OwnerPage() {
+  return (
+    <RequireRole allow="owner">
+      <OwnerDashboard />
+    </RequireRole>
+  );
+}
+
+function OwnerDashboard() {
   const month = resolveMonth(Route.useSearch().m);
   const navigate = Route.useNavigate();
   const today = useToday();

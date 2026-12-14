@@ -1,27 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
 
+import { RequireRole } from "@/components/auth/RequireRole";
 import { BillCard } from "@/components/household/BillCard";
 import { DeliveryList } from "@/components/household/DeliveryList";
 import { PauseSection } from "@/components/household/PauseSection";
 import { PageShell } from "@/components/PageShell";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useToday } from "@/hooks/use-today";
 import { formatLitres, formatRupees, monthStart } from "@/lib/format";
 import { householdMonthQuery, householdsQuery, type Household } from "@/lib/household-data";
 import { buildDeliveryDays } from "@/lib/pauses";
+import { useSession } from "@/lib/session";
 
 const description = "See your milk deliveries, pause days and monthly bill.";
 
 export const Route = createFileRoute("/household")({
-  validateSearch: z.object({ h: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "Household | Gokula Fresh Dairy" },
@@ -36,42 +29,33 @@ export const Route = createFileRoute("/household")({
 });
 
 function HouseholdPage() {
-  const { h } = Route.useSearch();
-  const navigate = Route.useNavigate();
+  return (
+    <RequireRole allow="household">
+      <HouseholdHome />
+    </RequireRole>
+  );
+}
+
+function HouseholdHome() {
+  const { session } = useSession();
   const today = useToday();
   const households = useQuery(householdsQuery());
-  const selected = households.data?.find((item) => item.id === h);
+  const selected = households.data?.find((item) => item.id === session?.householdId);
 
   return (
     <PageShell title="Household">
       <div className="flex flex-col gap-6">
-        <div>
-          <span className="mb-1 block text-sm font-medium text-muted-foreground">
-            Your household
-          </span>
-          <Select
-            value={selected?.id ?? ""}
-            onValueChange={(id) => void navigate({ search: { h: id }, replace: true })}
-          >
-            <SelectTrigger aria-label="Your household" className="h-14 rounded-2xl bg-card text-lg">
-              <SelectValue
-                placeholder={households.isPending ? "Loading…" : "Choose your household"}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {households.data?.map((item) => (
-                <SelectItem key={item.id} value={item.id} className="py-3 text-lg">
-                  {item.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {households.error ? (
-            <p role="alert" className="mt-2 text-base text-destructive">
-              {households.error.message}
-            </p>
-          ) : null}
-        </div>
+        {households.isPending ? <p className="text-base text-muted-foreground">Loading…</p> : null}
+        {households.error ? (
+          <p role="alert" className="text-base text-destructive">
+            {households.error.message}
+          </p>
+        ) : null}
+        {households.data && !selected ? (
+          <p role="alert" className="text-base text-destructive">
+            We could not find your household. Please sign out and sign in again.
+          </p>
+        ) : null}
 
         {selected && today ? <HouseholdDetails household={selected} today={today} /> : null}
       </div>

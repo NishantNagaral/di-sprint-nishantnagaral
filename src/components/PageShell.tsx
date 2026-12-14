@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { SignOutButton } from "@/components/auth/SignOutButton";
 import { cn } from "@/lib/utils";
 
 interface PageShellProps {
@@ -23,7 +24,8 @@ export function PageShell({ title, children, back = "home", wide = false }: Page
         >
           <ArrowLeft className="size-6" />
         </Link>
-        <h1 className="font-display text-2xl font-semibold text-foreground">{title}</h1>
+        <h1 className="flex-1 font-display text-2xl font-semibold text-foreground">{title}</h1>
+        <SignOutButton className="print:hidden h-12 shrink-0 rounded-full px-4 text-base" />
       </header>
       <main>{children}</main>
     </div>

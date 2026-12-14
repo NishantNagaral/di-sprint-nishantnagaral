@@ -167,7 +167,29 @@ export type Database = {
       }
     }
     Functions: {
-      [_ in never]: never
+      app_login: {
+        Args: { p_email: string; p_password: string }
+        Returns: {
+          user_email: string
+          user_role: string
+          user_household_id: string | null
+        }[]
+      }
+      app_signup: {
+        Args: { p_email: string; p_password: string; p_household_id: string }
+        Returns: {
+          user_email: string
+          user_role: string
+          user_household_id: string | null
+        }[]
+      }
+      app_unclaimed_households: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          household_id: string
+          household_name: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
